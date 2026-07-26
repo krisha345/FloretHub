@@ -1,0 +1,146 @@
+{% load static %}
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floret Hub- Premium Flower Shop</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+         <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+            <!-- Cart -->
+                <a href="{% url 'cart' %}" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+
+                {% if not user.is_staff %}
+                    <span class="welcome-text">Welcome, {{ user.username }}</span>
+                {% endif %}
+
+                <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+            {% endif %}
+                        <button class="hamburger" id="hamburger">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+
+        </div>
+    </nav>
+</header>
+    <section id="occasions" class="occasions">
+        <div class="container">
+            <h2 class="section-title">Perfect for Every Occasion</h2>
+            <div class="occasions-grid">
+
+                <a href="{% url 'wedding' %}">
+                    <div class="occasion-card">
+                        <img src="{% static 'images/wedding.jpg' %}">
+
+                        <h3>Wedding</h3>
+                        <p>Make your special day unforgettable with our wedding flower collections</p>
+                    </div>
+                </a>
+                <a href="{% url 'birthday' %}">
+                    <div class="occasion-card">
+                        <img src="{% static 'images/birthday.webp' %}" alt="Birthdays">
+                        <h3>Birthdays</h3>
+                        <p>Celebrate with colorful and vibrant birthday flower arrangements</p>
+                    </div>
+                </a>
+                <a href="{% url 'anniversary' %}">
+                    <div class="occasion-card">
+                        <img src="{% static 'images/anniversary.webp' %}" alt="Anniversaries">
+                        <h3>Anniversary</h3>
+                        <p>Express your love with romantic roses and elegant bouquets</p>
+                    </div>
+                </a>
+                <a href="{% url 'sympathy' %}">
+                    <div class="occasion-card">
+                        <img src="{% static 'images/sympathy.jpg' %}" alt="Sympathy">
+                        <h3>Sympathy</h3>
+                        <p>Honor memories with peaceful and respectful sympathy arrangements</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+    
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-flower-daffodil"></i>
+                        <span>Floret</span>
+                    </div>
+                    <p>Connecting flower lovers worldwide through beautiful blooms and meaningful connections.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                        <li><a href="{% url 'plants2' %}">Plants</a></li>
+                        <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                        <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                            
+                    </ul>
+                </div>
+                <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

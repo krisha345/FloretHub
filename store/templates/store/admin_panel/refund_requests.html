@@ -1,0 +1,41 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+<h2>Refund Management</h2>
+<table class="admin-table">
+<tr>
+    <th>Order ID</th>
+    <th>User</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+{% for order in orders %}
+<tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.user.username }}</td>
+    <td>₹{{ order.total_amount }}</td>
+    <td>
+        {% if order.refund_status == "requested" %}
+            <span style="color:orange;">Requested</span>
+        {% elif order.refund_status == "approved" %}
+            <span style="color:green;">Approved</span>
+        {% elif order.refund_status == "rejected" %}
+            <span style="color:red;">Rejected</span>
+        {% endif %}
+    </td>
+ <td>
+        {% if order.refund_status == "requested" %}
+            <a href="{% url 'handle_refund' order.id 'approve' %}">
+                <button class="btn-approve">Approve</button>
+            </a>
+            <a href="{% url 'handle_refund' order.id 'reject' %}">
+                <button class="btn-reject">Reject</button>
+            </a>
+        {% else %}
+            <span style="color:gray;">No Action</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

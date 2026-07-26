@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Order</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="track-container">
+
+<h2>Track Your Order</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="order_id" placeholder="Enter Order ID" required>
+    <button type="submit">Track</button>
+</form>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if order %}
+<div class="track-result">
+
+<h3>Order {{ order.id }}</h3>
+
+<div class="order-progress">
+
+<div class="stepper 
+{% if order.status == 'pending' %}step-active{% endif %}
+{% if order.status == 'assigned' %}step-done{% endif %}
+{% if order.status == 'out_for_delivery' %}step-done{% endif %}
+{% if order.status == 'delivered' %}step-done{% endif %}
+">
+    <span>1</span>
+    <p>Pending</p>
+</div>
+
+<div class="stepper 
+{% if order.status == 'assigned' %}step-active{% endif %}
+{% if order.status == 'out_for_delivery' %}step-done{% endif %}
+{% if order.status == 'delivered' %}step-done{% endif %}
+">
+    <span>2</span>
+    <p>Assigned</p>
+</div>
+
+<div class="stepper 
+{% if order.status == 'out_for_delivery' %}step-active{% endif %}
+{% if order.status == 'delivered' %}step-done{% endif %}
+">
+    <span>3</span>
+    <p>Out for Delivery</p>
+</div>
+
+<div class="stepper 
+{% if order.status == 'delivered' %}step-active{% endif %}
+">
+    <span>4</span>
+    <p>Delivered</p>
+</div>
+
+</div>
+
+
+<p><b>Current Status:</b> {{ order.status }}</p>
+<p><b>Total:</b> ₹ {{ order.total_amount }}</p>
+
+{% if order.delivery_person %}
+<p><b>Delivery Person:</b> {{ order.delivery_person.username }}</p>
+{% endif %}
+
+{% comment %} <!-- ✅ GOOGLE MAP -->
+<h4>Live Delivery Location</h4>
+
+<iframe
+  width="100%"
+  height="300"
+  style="border:0"
+  loading="lazy"
+  allowfullscreen
+  src="https://www.google.com/maps?q={{ order.address|urlencode }}&output=embed">
+</iframe>
+
+
+</div> {% endcomment %}
+{% endif %}
+
+
+</div>
+
+</body>
+</html>

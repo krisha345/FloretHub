@@ -1,0 +1,26 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+
+<h1>Add Subcategory</h1>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <input type="text" name="name" placeholder="Subcategory name" required>
+
+  <br><br>
+
+  <select name="category" required>
+    <option value="">-- Select Category --</option>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}">{{ cat.name }}</option>
+    {% endfor %}
+  </select>
+
+  <br><br>
+
+  <button type="submit" class="btn btn-primary">Save</button>
+  <a href="{% url 'admin_subcategories' %}">Cancel</a>
+</form>
+
+{% endblock %}

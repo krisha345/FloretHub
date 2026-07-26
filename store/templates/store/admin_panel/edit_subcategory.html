@@ -1,0 +1,29 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+
+<h1>Edit Subcategory</h1>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <input type="text" name="name" value="{{ subcategory.name }}" required>
+
+  <br><br>
+
+  <select name="category" required>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}"
+        {% if cat.id == subcategory.category.id %}selected{% endif %}>
+        {{ cat.name }}
+      </option>
+    {% endfor %}
+    
+  </select>
+
+  <br><br>
+
+  <button type="submit" class="btn btn-primary">Update</button>
+  <a href="{% url 'admin_subcategories' %}" class="btn btn-primary">Cancel</a>
+</form>
+
+{% endblock %}

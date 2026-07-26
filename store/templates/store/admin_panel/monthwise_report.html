@@ -1,0 +1,31 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+
+<h2>Monthwise Report</h2>
+
+<div class="download-buttons">
+    <a href="{% url 'monthwise_excel' %}" class="download-btn excel">
+      Download Excel
+    </a>
+
+    <a href="{% url 'monthwise_pdf' %}" class="download-btn pdf">
+         Download PDF
+    </a>
+</div>
+<table class="admin-table">
+    <tr>
+        <th>Month</th>
+        <th>Total Orders</th>
+        <th>Total Revenue</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row.month|date:"F Y" }}</td>
+        <td>{{ row.total_orders }}</td>
+        <td>₹ {{ row.total_revenue }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

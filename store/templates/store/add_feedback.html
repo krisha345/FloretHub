@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Feedback | Floret Hub</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<header class="header">
+    <nav class="nav">
+        <a href="{% url 'home' %}">
+
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Floret Hub</span>
+            </div> </a>    
+    </nav>
+</header>
+<body class="no-bg">
+<section class="feedback-form-page">
+    <div class="form-wrapper">
+        <div class="add-feedback-header">
+            <h2 class="form-title">Add Your Feedback</h2>
+            <p class="form-subtitle">We’d love to hear your thoughts 🌸</p>
+            <form method="post" class="feedback-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label>Product Name</label>
+                    {{ form.product_name }} </div>
+                <div class="form-group">
+                    <label>Rating</label>
+                    {{ form.rating }} </div>
+                <div class="form-group">
+                    <label>Your Feedback</label>
+                    {{ form.message }}</div>
+                <button type="submit" class="btn-submit">Submit Feedback </button>
+                 <button type="button" onclick="window.location.href='{% url 'home' %}'">  Cancel</button>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

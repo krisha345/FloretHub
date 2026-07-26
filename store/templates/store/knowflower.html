@@ -1,0 +1,212 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Know Flowers - Floret Hub</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="no-bg">
+
+    <header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+       <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+            <!-- Cart -->
+                <a href="{% url 'cart' %}" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+
+                {% if not user.is_staff %}
+                    <span class="welcome-text">Welcome, {{ user.username }}</span>
+                {% endif %}
+
+                <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+            {% endif %}
+                        <button class="hamburger" id="hamburger">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+
+        </div>
+     </nav>
+ </header>
+     
+
+<h2 style="text-align:center;">Know Your Flowers</h2>
+<p style="text-align:center;">Click on a flower to know its meaning</p>
+
+<div class="categories-grid2">
+
+    <div class="category-card" onclick="openFlower('Rose','Love and passion',
+    'Roses symbolize deep love, romance, and emotional connection. Red roses show passion, pink roses admiration, and white roses purity.',
+    '{% static "images/flowers/roses.jpg" %}')">
+        <img src="{% static 'images/flowers/roses.jpg' %}">
+        <div class="category-overlay"><h3>Rose</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Lily','Purity and renewal',
+    'Lilies represent purity, rebirth, and devotion. Often used in weddings and spiritual ceremonies.',
+    '{% static "images/flowers/lily.jpg" %}')">
+        <img src="{% static 'images/flowers/lily.jpg' %}">
+        <div class="category-overlay"><h3>Lily</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Tulip','Perfect love',
+    'Tulips symbolize perfect and deep love. Different colors represent happiness, forgiveness, and passion.',
+    '{% static "images/flowers/tulip.jpg" %}')">
+        <img src="{% static 'images/flowers/tulip.jpg' %}">
+        <div class="category-overlay"><h3>Tulip</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Sunflower','Adoration and loyalty',
+    'Sunflowers symbolize happiness, optimism, loyalty, and long-lasting admiration.',
+    '{% static "images/flowers/sunflower.jpg" %}')">
+        <img src="{% static 'images/flowers/sunflower.jpg' %}">
+        <div class="category-overlay"><h3>Sunflower</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Orchid','Luxury and strength',
+    'Orchids represent beauty, strength, luxury, and love. They symbolize rare and delicate elegance.',
+    '{% static "images/flowers/orchids.jpg" %}')">
+        <img src="{% static 'images/flowers/orchids.jpg' %}">
+        <div class="category-overlay"><h3>Orchid</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Daisy','Innocence and purity',
+    'Daisies symbolize innocence, purity, and new beginnings. Often associated with simplicity and joy.',
+    '{% static "images/flowers/daisy.jpg" %}')">
+        <img src="{% static 'images/flowers/daisy.jpg' %}">
+        <div class="category-overlay"><h3>Daisy</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Lavender','Calmness and grace',
+    'Lavender represents peace, calmness, grace, and healing. It is associated with relaxation and purity.',
+    '{% static "images/flowers/Lavender.jpg" %}')">
+        <img src="{% static 'images/flowers/Lavender.jpg' %}">
+        <div class="category-overlay"><h3>Lavender</h3></div>
+    </div>
+
+    <div class="category-card" onclick="openFlower('Jasmine','Elegance and sensuality',
+    'Jasmine symbolizes elegance, love, sensuality, and spiritual purity.',
+    '{% static "images/flowers/Jasmine.jpg" %}')">
+        <img src="{% static 'images/flowers/Jasmine.jpg' %}">
+        <div class="category-overlay"><h3>Jasmine</h3></div>
+    </div>
+        <div class="category-card"onclick="openFlower('Hydrangea','Gratitude and understanding',
+        'Hydrangeas symbolize heartfelt gratitude, deep understanding, and emotional expression. They are often given to express sincere feelings, apologies, or appreciation and are associated with grace and abundance.',
+        '{% static "images/flowers/Hydrangea.jpg" %}')">
+         <img src="{% static 'images/flowers/Hydrangea.jpg' %}" alt="Hydrangea">
+    <div class="category-overlay"><h3>Hydrangea</h3> </div>
+</div>
+    <div class="category-card"onclick="openFlower('Anemone','Anticipation and protection',
+    'Anemones symbolize anticipation, protection, and emotional strength. They are often associated with hope, overcoming hardship, and guarding against negativity.',
+    '{% static "images/flowers/Anemone.jpg" %}')">
+    <img src="{% static 'images/flowers/Anemone.jpg' %}" alt="Anemone">
+    <div class="category-overlay">
+        <h3>Anemone</h3> </div>
+</div>
+    <div class="category-card" onclick="openFlower('Hibiscus','Delicate beauty and unity','Hibiscus represents delicate beauty, unity, and femininity. In many cultures, it symbolizes love, respect, and the fleeting nature of beauty.',
+    '{% static "images/flowers/Hibiscus.jpg" %}')">
+    <img src="{% static 'images/flowers/Hibiscus.jpg' %}" alt="Hibiscus">
+    <div class="category-overlay">
+        <h3>Hibiscus</h3></div>
+</div>
+        </div>
+
+<!-- MODAL -->
+<div class="flower-modal" id="flowerModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeFlower()">&times;</span>
+        <img id="modalImg">
+        <h2 id="modalTitle"></h2>
+        <h4 id="modalMeaning"></h4>
+        <p id="modalDesc"></p>
+    </div>
+</div>
+
+<script>
+function openFlower(name, meaning, description, image) {
+    document.getElementById("modalTitle").innerText = name;
+    document.getElementById("modalMeaning").innerText = meaning;
+    document.getElementById("modalDesc").innerText = description;
+    document.getElementById("modalImg").src = image;
+    document.getElementById("flowerModal").style.display = "flex";
+}
+
+function closeFlower() {
+    document.getElementById("flowerModal").style.display = "none";
+}
+</script>
+
+ <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-flower-daffodil"></i>
+                        <span>Floret</span>
+                    </div>
+                    <p>Connecting flower lovers worldwide through beautiful blooms and meaningful connections.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                         <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                        <li><a href="{% url 'plants2' %}">Plants</a></li>
+                        <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                        <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                            
+                    </ul>
+                </div>
+                     <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                    </div>
+            </div>
+        </div>
+    </footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

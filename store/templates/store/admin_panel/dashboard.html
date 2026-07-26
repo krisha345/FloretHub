@@ -1,0 +1,202 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+
+<!-- ===================== DASHBOARD CARDS ===================== -->
+<div class="dashboard-cards">
+
+  <a href="{% url 'admin_users' %}" class="card-link">
+    <div class="card users">
+      <i class="fas fa-users"></i>
+      <h2>{{ users_count }}</h2>
+      <p>Users</p>
+    </div>
+  </a>
+
+  <a href="{% url 'admin_products' %}" class="card-link">
+    <div class="card products">
+      <i class="fas fa-seedling"></i>
+      <h2>{{ products_count }}</h2>
+      <p>Products</p>
+    </div>
+  </a>
+
+  <a href="{% url 'admin_categories' %}" class="card-link">
+    <div class="card categories">
+      <i class="fas fa-layer-group"></i>
+      <h2>{{ categories_count }}</h2>
+      <p>Categories</p>
+    </div>
+  </a>
+
+  <a href="{% url 'admin_orders' %}" class="card-link">
+    <div class="card orders">
+      <i class="fas fa-shopping-bag"></i>
+      <h2>{{ orders_count }}</h2>
+      <p>Orders</p>
+    </div>
+  </a>
+
+  <a href="{% url 'admin_feedback' %}" class="card-link">
+    <div class="card feedback">
+      <i class="fas fa-comment-dots"></i>
+      <h2>{{ feedback_count }}</h2>
+      <p>Feedback</p>
+    </div>
+  </a>
+
+
+</div>
+
+
+<!-- ===================== CHART + CALENDAR GRID ===================== -->
+<div class="dashboard-grid">
+
+  <!-- ORDERS CHART -->
+  <div class="dashboard-box">
+    <h3>Orders Overview </h3>
+    <div class="chart-box">
+      <canvas id="ordersChart"></canvas>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="dashboard-box">
+    <h3>Calendar</h3>
+    <div id="adminCalendar"></div>
+  </div>
+
+</div>
+
+
+<!-- ===================== RECENT ORDERS ===================== -->
+{% comment %} <div class="dashboard-box">
+  <h3>Recent Orders</h3>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr>
+        <td>#{{ order.id }}</td>
+        <td>{{ order.user.username }}</td>
+        <td>₹{{ order.total_amount }}</td>
+        <td>{{ order.status }}</td>
+        <td>{{ order.created_at|date:"d M Y" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5">No recent orders</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div> {% endcomment %}
+<div class="dashboard-box">
+  <h3 class="section-title">Recent Orders</h3>
+
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr>
+        <td>{{ order.id }}</td>
+        <td>{{ order.user.username }}</td>
+        <td>₹{{ order.total_amount }}</td>
+        <td>
+          <span class="status {{ order.status|lower }}">
+            {{ order.status }}
+          </span>
+        </td>
+        <td>{{ order.created_at|date:"d M Y" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="5" class="empty">No recent orders</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+
+<!-- ===================== SCRIPTS ===================== -->
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const labels = {{ orders_chart_labels|safe }};
+const data = {{ orders_chart_data|safe }};
+
+new Chart(document.getElementById('ordersChart'), {
+  type: 'bar',
+  data: {
+    labels: labels,
+    datasets: [{
+      data: data,
+      backgroundColor: '#ff6f91',
+      borderRadius: 10
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+  }
+});
+</script>
+
+<!-- FullCalendar -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // ✅ STEP 1: Get calendar div
+    var calendarEl = document.getElementById('adminCalendar');
+
+    // ✅ STEP 2: Create calendar
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        height: 360,   // smaller & clean
+        headerToolbar: {
+            left: 'prev,next today',
+            center: 'title',
+            right: ''
+        },
+        events: [
+            {% for order in recent_orders %}
+            {
+                title: "Order #{{ order.id }}",
+                start: "{{ order.created_at|date:'Y-m-d' }}"
+            },
+            {% endfor %}
+        ] 
+
+    // ✅ STEP 3: Render calendar
+    calendar.render();
+});
+</script>
+
+{% endblock %}

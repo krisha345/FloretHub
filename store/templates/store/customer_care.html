@@ -1,0 +1,244 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Care | Floret Hub</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+               
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+            <div class="nav-actions">
+
+                    {% if user.is_authenticated %}
+                    <!-- Cart -->
+                        <a href="{% url 'cart' %}" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count">0</span>
+                        </a>
+
+                        {% if not user.is_staff %}
+                            <span class="welcome-text">Welcome, {{ user.username }}</span>
+                        {% endif %}
+
+                        <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                        <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+                    {% endif %}
+                                <button class="hamburger" id="hamburger">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </button>
+
+                </div>
+                
+        </nav>
+    </header>
+
+
+        <div class="container">
+    <h1 class="section-title">Customer Care</h1>
+    <p class="section-subtitle">We’re here to help you</p>
+
+    <div class="chat-container">
+        <div id="chatbox"></div>
+
+        <div id="options">
+            <button onclick="handleOption('start')">Start Chat</button>
+        </div>
+    </div>
+</div>
+
+       
+
+    </div>
+
+</div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-seedling"></i>
+                        <span>Floret</span>
+                    </div>
+                    <p>Connecting plant lovers worldwide through lush greenery and natural beauty.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                      
+                        <li><a href="{% url 'plants2' %}">Plants</a></li>
+                        <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                        <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                           
+                    </ul>
+                </div>
+              <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                 </div>
+            </div>
+  
+        </div>
+    </footer>
+
+   <script>
+function addMessage(text, type) {
+    let chatbox = document.getElementById("chatbox");
+    let msg = document.createElement("div");
+    msg.className = type;
+    msg.innerText = text;
+    chatbox.appendChild(msg);
+
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function botReply(text) {
+    addMessage("Typing...", "bot");
+
+    setTimeout(() => {
+        let chatbox = document.getElementById("chatbox");
+        chatbox.lastChild.innerText = text;
+    }, 800);
+}
+
+function handleOption(option) {
+    let optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    if (option === "start") {
+        botReply("Hi 👋 How can I help you?");
+
+        setTimeout(() => {
+            optionsDiv.innerHTML = `
+                <button onclick="handleOption('track')">Track Order</button>
+                <button onclick="handleOption('cancel')">Cancel Order</button>
+                <button onclick="handleOption('payment')">Payment Issue</button>
+                <button onclick="handleOption('delivery')">Delivery Complaint</button>
+            `;
+        }, 900);
+    }
+
+    else if (option === "track") {
+        addMessage("Track Order", "user");
+        botReply("Go to 'My Orders' section to track your order.");
+
+        setTimeout(() => showBack(), 900);
+    }
+
+    else if (option === "cancel") {
+        addMessage("Cancel Order", "user");
+        botReply("You can cancel your order only before it gets assigned.");
+
+        setTimeout(() => showBack(), 900);
+    }
+
+    else if (option === "payment") {
+        addMessage("Payment Issue", "user");
+        botReply("Try again or use another payment method like Online or COD.");
+
+        setTimeout(() => showBack(), 900);
+    }
+    else if (option === "delivery") {
+    addMessage("Delivery Complaint", "user");
+
+    botReply("Please select your issue 👇");
+
+    setTimeout(() => {
+        let optionsDiv = document.getElementById("options");
+
+        optionsDiv.innerHTML = `
+            <button onclick="handleOption('late')">Late Delivery</button>
+            <button onclick="handleOption('rude')">Rude Behavior</button>
+            <button onclick="handleOption('wrong')">Wrong / Damaged Item</button>
+            <button onclick="handleOption('notdelivered')">Order Not Delivered</button>
+        `;
+    }, 900);
+}
+else if (option === "late") {
+    addMessage("Late Delivery", "user");
+    botReply("We apologize for the delay. Please check your order status or contact support if it is too late.");
+
+    setTimeout(() => showBack(), 900);
+}
+
+else if (option === "rude") {
+    addMessage("Rude Behavior", "user");
+    botReply("We are sorry for the inconvenience. We will take strict action against the delivery person.");
+
+    setTimeout(() => showBack(), 900);
+}
+
+else if (option === "wrong") {
+    addMessage("Wrong / Damaged Item", "user");
+    botReply("Please go to 'My Orders' and request a replacement or return.");
+
+    setTimeout(() => showBack(), 900);
+}
+
+else if (option === "notdelivered") {
+    addMessage("Order Not Delivered", "user");
+    botReply("Your order may be delayed. If not delivered within expected time, please contact support.");
+
+    setTimeout(() => showBack(), 900);
+}
+}
+
+function showBack() {
+    let optionsDiv = document.getElementById("options");
+
+    optionsDiv.innerHTML = `
+        <button onclick="handleOption('start')">⬅ Back</button>
+    `;
+}
+</script>
+
+</body>
+
+</html>

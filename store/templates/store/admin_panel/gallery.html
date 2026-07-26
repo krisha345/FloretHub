@@ -1,0 +1,21 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+<div class="admin-content">
+<h2>Gallery Images</h2>
+<a href="{% url 'admin_add_gallery' %}"  class="btn-add">Add Image</a>
+<table class="admin-table">
+<tr>
+ <th>ID</th>
+<th>Product</th>
+<th>Image</th>
+</tr>
+{% for g in gallery %}
+<tr>
+<td>{{ g.id }}</td>
+<td>{{ g.product }}</td>
+<td><img src="{{ g.image.url }}" width="80"></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+<h1 class="page-title">Customer Feedback</h1>
+<table class="admin-table">
+  <tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Product</th>
+    <th>Rating</th>
+    <th>Message</th>
+    <th>Action</th>
+  </tr>
+  {% for fb in feedbacks %}
+  <tr>
+    <td>{{ fb.id }}</td>
+    <td>{{ fb.user.username }}</td>
+    <td>{{ fb.product_name }}</td>
+    <td>{{ fb.rating }} ★</td>
+    <td>{{ fb.message }}</td>
+  <td class="actions">
+      <a href="{% url 'view_feedback' fb.id %}" class="admin-btn view">
+        View
+      </a>
+      <a href="{% url 'reply_feedback' fb.id %}" class="admin-btn reply">
+        Reply
+      </a>
+   <form method="post" action="{% url 'delete_feedback' fb.id %}">
+        {% csrf_token %}
+        <button class="admin-btn delete">
+          Delete
+        </button>
+      </form>
+</td>
+</tr>
+  {% empty %}
+  <tr>
+    <td colspan="6">No feedback available</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

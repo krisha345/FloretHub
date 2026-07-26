@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ product.name }} | Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<header class="header">
+    <nav class="nav">
+        <a href="{% url 'home' %}">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Floret Hub</span>
+            </div>
+        </a>
+        <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+          <div class="nav-actions">
+        <a href="{% url 'cart' %}" class="cart-btn">
+                    <i class="fas fa-shopping-cart" style="color:#ff6f91;"></i>
+                    <span id="cart-count">0</span>  
+                </a>
+                <a href="{% url 'login' %}" class="login-btn">
+                    <i class="fas fa-user" style="color:#ff6f91;"></i>
+                </a>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+    </nav>
+</header>
+<body class="no-bg">]
+<!-- ================= PRODUCT DETAILS ================= -->
+<section class="product-detail-section">
+    <div class="product-container">
+        <!-- IMAGE -->
+        <div class="product-image">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        </div>
+        <!-- DETAILS -->
+        <div class="product-info"> 
+            <h1 class="product-title">{{ product.name }}</h1>
+            <p class="product-price">₹{{ product.price }}</p>
+            <div class="product-description">
+                <p><strong>
+                    {{ product.description }}</strong>
+                </p>
+            </div>
+            <div class="product-actions">
+  <button onclick="addToCart('{{ product.name }}', {{ product.price }}, '{{ product.image.url }}', this)" class="btn-outline">  Add to Cart</button>
+                <a href="{% url 'buy_now' product.id %}" class="btn-solid">
+                    Buy Now
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-brand">
+                            <i class="fas fa-flower-daffodil"></i>
+                            <span>Floret</span>
+                        </div>
+                        <p>Connecting flower lovers worldwide through beautiful blooms and meaningful connections.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                             <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                            <li><a href="{% url 'plants2' %}">Plants</a></li>
+                             <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                              <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>  
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </footer>
+         <script src="{% static 'js/script.js' %}"></script>
+<script>
+var isAuthenticated = {{ request.user.is_authenticated|yesno:"true,false" }};
+</script>
+</body>
+</html>

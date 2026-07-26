@@ -1,0 +1,157 @@
+{% load static %}
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floret Hub - Premium Plants Collection</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+       <div class="nav-actions">
+
+                {% if user.is_authenticated %}
+                <!-- Cart -->
+                    <a href="{% url 'cart' %}" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+
+                    {% if not user.is_staff %}
+                        <span class="welcome-text">Welcome, {{ user.username }}</span>
+                    {% endif %}
+
+                    <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                    <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+                {% endif %}
+                            <button class="hamburger" id="hamburger">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </button>
+
+        </div>
+    </nav>
+</header>
+
+    <section id="plants" class="categories">
+        <div class="container">
+            <h2 class="section-title">Explore Our Plant Collections</h2>
+            <p class="section-subtitle">Find the perfect greenery to match your space — from calming indoor plants to
+                vibrant outdoor gardens.</p>
+            <div class="categories-grid">
+
+                <div class="category-card" onclick="filterProducts('indoor')">
+                    <a href="{% url 'indoorplants' %}">
+                        <img src="{% static 'images/indoor plants/main.jpg' %}">
+
+                        <div class="category-overlay">
+                            <h3>
+                                <font color="white">Indoor Plants</font>
+                            </h3>
+                            <p>Air-purifying plants & table-top beauties</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="category-card" onclick="filterProducts('outdoor')">
+                    <a href="{% url 'outdoorplants' %} ">
+                        <img src="{% static 'images/outdoor plants/main.jpg' %}" alt="Outdoor Plants">
+                        <div class="category-overlay">
+                            <h3>
+                                <font color="white">Outdoor Plants</font>
+                            </h3>
+                            <p>Garden greens & landscape essentials</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="category-card" onclick="filterProducts('equipment')">
+                    <a href="{% url 'equipment' %}">
+                        <img src="{% static 'images/equipment/main.jpg' %}" alt="Gardening Equipment">
+                        <div class="category-overlay">
+                            <h3>
+                                <font color="white">Equipment</font>
+                            </h3>
+                            <p>Planters, tools & gardening accessories</p>
+                        </div>
+                    </a>
+                    
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-seedling"></i>
+                        <span>Floret</span>
+                    </div>
+                    <p>Connecting plant lovers worldwide through lush greenery and natural beauty.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                       
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                        <li><a href="{% url 'plants2' %}">Plants</a></li>
+                        <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                        <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                           
+                    </ul>
+                </div>
+               <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                    </div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+
+</html>

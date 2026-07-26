@@ -1,0 +1,10 @@
+<h2>{{ subcategory.name }}</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            <h3>{{ product.name }}</h3>
+            <p>₹ {{ product.price }}</p>
+        </div>
+    {% endfor %}
+</div>

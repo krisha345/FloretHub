@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delivery Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="delivery-container">
+<h2 class="delivery-title">Delivery Person Dashboard</h2>
+{% if assigned_count > 0 %}
+<div id="notifyBox" class="notify-box">
+    <i class="fa-solid fa-bell"></i>
+    <span id="notifyText">
+        {{ assigned_count }} New Orders Assigned
+    </span>
+    <span class="badge">{{ assigned_count }}</span>
+</div>
+{% endif %}
+<div class="earning-box">
+    <div class="earning-card">
+        <i class="fa-solid fa-wallet"></i>
+        <h3>Total Earnings</h3>
+        <p>₹ {{ total_earnings }}</p>
+    </div>
+    <div class="earning-card">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h3>Delivered Orders</h3>
+        <p>{{ delivered_orders }}</p>
+    </div>
+    <div class="earning-card">
+        <i class="fa-solid fa-indian-rupee-sign"></i>
+        <h3>Per Delivery</h3>
+        <p>₹ {{ earning_per_order }}</p>
+    </div>
+
+</div>
+
+
+</div>
+
+<table class="delivery-table">
+<tr>
+    <th>Order ID</th>
+    <th>Customer</th>
+    <th>Total</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for order in orders %}
+<tr>
+    <td>{{ order.id }}</td>
+    <td>{{ order.user.username }}</td>
+    <td>₹ {{ order.total_amount }}</td>
+    <td>{{ order.status }}</td>
+    <td>
+    {% if order.status == "assigned" %}
+        <a href="{% url 'mark_out_for_delivery' order.id %}" class="btn-out">
+            Out for Delivery
+        </a>
+
+    {% elif order.status == "out_for_delivery" %}
+        <a href="{% url 'update_status' order.id %}" class="btn-deliver">
+            Mark Delivered
+        </a>
+
+    {% elif order.status == "delivered" %}
+        ✔ Delivered
+    {% else %}
+        {{ order.status }}
+    {% endif %}
+</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">No orders assigned.</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+<script>
+setInterval(function(){
+    location.reload();
+}, 10000);   // every 10 seconds
+</script>
+
+</body>
+</html>

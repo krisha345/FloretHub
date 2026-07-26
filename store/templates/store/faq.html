@@ -1,0 +1,162 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FAQs | Floret Hub</title>
+
+    <title>Floret Hub- Premium Flower Shop</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+            <div class="nav-actions">
+
+                {% if user.is_authenticated %}
+                <!-- Cart -->
+                    <a href="{% url 'cart' %}" class="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count">0</span>
+                    </a>
+
+                    {% if not user.is_staff %}
+                        <span class="welcome-text">Welcome, {{ user.username }}</span>
+                    {% endif %}
+
+                    <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+                {% else %}
+
+                    <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                    <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+                {% endif %}
+                            <button class="hamburger" id="hamburger">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </button>
+
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title">Frequently Asked Questions</h1>
+        <p class="section-subtitle">Find answers to common questions about Floret Hub</p>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <h3>How do I place an order? <span>+</span></h3>
+            <p>Select your desired flowers, add them to the cart, and proceed to checkout.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <h3>Do you offer same-day delivery? <span>+</span></h3>
+<p>Yes, same-day delivery is available for orders placed within Ahmedabad, depending on the delivery location and time.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <h3>What payment methods are accepted? <span>+</span></h3>
+            <p>We accept  credit cards, and cash on delivery.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <h3>Can I cancel my order? <span>+</span></h3>
+            <p>Orders can be canceled within 3 hour of placement.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <h3>What if flowers are damaged? <span>+</span></h3>
+            <p>If your order arrives damaged, contact customer care within 24 hours.</p>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <h3>Is my personal information safe? <span>+</span></h3>
+            <p>Yes, we prioritize customer privacy and data security.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-seedling"></i>
+                        <span>Floret</span>
+                    </div>
+                    <p>Connecting plant lovers worldwide through lush greenery and natural beauty.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                        
+                        <li><a href="{% url 'plants2' %}">Plants</a></li>
+                        <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                        <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                         <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                           
+                    </ul>
+                </div>
+                <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                 </div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <script>
+        function toggleFaq(item) {
+            const answer = item.querySelector("p");
+            const symbol = item.querySelector("span");
+
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+                symbol.textContent = "+";
+            } else {
+                answer.style.display = "block";
+                symbol.textContent = "−";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

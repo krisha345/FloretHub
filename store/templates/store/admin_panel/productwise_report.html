@@ -1,0 +1,37 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+<h2>Product Wise Report</h2>
+<div class="download-buttons">
+    <a href="{% url 'productwise_excel' %}" class="download-btn excel">
+        Download Excel 
+    </a>
+
+    <a href="{% url 'productwise_pdf' %}" class="download-btn pdf">
+        Download PDF
+    </a>
+</div>
+
+<table class="admin-table">
+    <tr>
+        <th>Product</th>
+        <th>Total Quantity</th>
+        <th>Total Sales</th>
+    </tr>
+
+    {% for item in product_data %}
+    <tr>
+        <td>{{ item.product__name  }}</td>
+        <td>{{ item.total_quantity }}</td>
+        <td>₹ {{ item.total_sales }}</td>
+    </tr>
+    {% empty %}
+
+    <tr>
+        <td colspan="3">No Data Found</td>
+    </tr>
+  
+
+    {% endfor %}
+</table>
+
+{% endblock %}

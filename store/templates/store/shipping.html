@@ -1,0 +1,168 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Shipping Info | Floret Hub</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="nav">
+            <a href={% url 'home' %}>
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+              
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+            <div class="nav-actions">
+
+                    {% if user.is_authenticated %}
+                    <!-- Cart -->
+                        <a href="{% url 'cart' %}" class="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span id="cart-count">0</span>
+                        </a>
+
+                        {% if not user.is_staff %}
+                            <span class="welcome-text">Welcome, {{ user.username }}</span>
+                        {% endif %}
+
+                        <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                        <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+                    {% endif %}
+                                <button class="hamburger" id="hamburger">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                    </button>
+
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="section-title">Shipping Information</h1>
+        <p class="section-subtitle">Everything you need to know about our delivery services</p>
+
+        <div class="shipping-grid">
+            <div class="box">
+                <h3>Delivery Locations</h3>
+                <p>We currently deliver only within Ahmedabad city.
+
+                </p>
+            </div>
+            <div class="box">
+  <h3 > Delivery Time</h3>
+  <p><strong>Same-Day Delivery:</strong>   <br>All orders are delivered on the same day within Ahmedabad.</p>
+ 
+  <p>
+    Delivery time may vary depending on location, weather, or peak demand.
+  </p>
+</div>
+<div class="box">
+<h3 style="color: #ff4081; margin-bottom: 5px;">
+ Free Shipping
+</h3>
+<p style="margin: 0;">
+Enjoy free delivery on all orders with no minimum purchase.
+</p>
+</div>
+            {% comment %} <div class="box">
+                <h3>Delivery Time</h3>
+                <p>Standard delivery: 3–6 hours<br>
+                    Same-day delivery available for selected products.</p>
+            </div> {% endcomment %}
+
+            {% comment %} <div class="box">
+                <h3>Shipping Charges</h3>
+                <p>Free delivery on orders above ₹999.<br>
+                    ₹99 delivery charge for orders below ₹999.</p>
+            </div> {% endcomment %}
+
+            <div class="box">
+                <h3>Order Processing</h3>
+                 <p>
+    All orders are processed quickly after confirmation to ensure same-day delivery.
+  </p>
+                {% comment %} <p>Orders placed before 6 PM are processed on the same day.</p> {% endcomment %}
+            </div>
+
+            <div class="box">
+                <h3>Special Occasions</h3>
+                <p>Delivery during festivals and special occasions may take additional time.</p>
+            </div>
+
+            <div class="box">
+                <h3>Delivery Support</h3>
+                <p>For delivery issues, please contact our customer care team.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-seedling"></i>
+                        <span>Floret</span>
+                    </div>
+                    <p>Connecting plant lovers worldwide through lush greenery and natural beauty.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                      <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                        
+                        <li><a href="{% url 'plants2' %}">Plants</a></li>
+                        <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                        <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                            
+                    </ul>
+                </div>
+               <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

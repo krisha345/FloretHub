@@ -1,0 +1,177 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Flowers | Floret Hub</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+       <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+            <!-- Cart -->
+                <a href="{% url 'cart' %}" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </a>
+
+                {% if not user.is_staff %}
+                    <span class="welcome-text">Welcome, {{ user.username }}</span>
+                {% endif %}
+
+                <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+                <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+
+            {% endif %}
+                        <button class="hamburger" id="hamburger">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </button>
+
+        </div>
+     </nav>
+    </header>
+
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products">
+    <div class="container">
+
+        <h2 class="section-title">
+            {% if subcategory %}
+                {{ subcategory.name }}
+            {% else %}
+                Wedding
+            {% endif %}
+        </h2>
+
+        <p class="section-subtitle">
+           Elegant arrangements crafted for your perfect wedding day
+        </p>
+
+      
+    <div class="products-grid">
+
+{% for product in products %}
+<div class="product-card">
+
+   <!-- IMAGE -->
+   <a href="{% url 'product_detail' product.id %}">
+      {% for img in product.gallery_set.all|slice:":1" %}
+         <img src="{{ img.image.url }}">
+      {% endfor %}
+   </a>
+
+   <!-- NAME -->
+   <h3><a href="{% url 'product_detail' product.id %}"> {{ product.name }} </a></h3>
+
+   <!-- PRICE + BUTTONS -->
+   <div class="price-row">
+
+      <p class="price">₹{{ product.price }}</p>
+
+      <div class="btn-group">
+         {% comment %} <button class="btn btn-secondary">Add to Cart</button>
+         <button class="btn btn-primary">Buy Now</button> {% endcomment %}
+          <button class="btn btn-secondary"
+            onclick="addToCart('{{ product.name }}', {{ product.price }}, '{{ product.gallery_set.first.image.url }}', this)">
+            Add to Cart
+        </button>
+
+        <button class="btn btn-primary"
+            onclick="buyNow('{{ product.name }}', {{ product.price }}, '{{ product.gallery_set.first.image.url }}')">
+            Buy Now
+        </button>
+      </div>
+
+   </div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3>Floret Hub</h3>
+                <p>Luxury floral arrangements for life’s most special moments.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                            <li><a href="{% url 'home' %}">Home</a></li>
+                            <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                            <li><a href="{% url 'plants2' %}">Plants</a></li>
+                             <li><a href="{% url 'occasions' %}">Occasions</a></li>
+                              <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                    <li><a href="{% url 'faq' %}">FAQs</a></li>
+                    <li><a href="{% url 'shipping' %}">Shipping</a></li>
+                    
+                </ul>
+            </div>
+
+           <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+<script>
+  const isAuthenticated = {{ user.is_authenticated|yesno:"true,false" }};
+</script>
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

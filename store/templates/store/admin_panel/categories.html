@@ -1,0 +1,33 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+<h2>Categories</h2>
+<a href="{% url 'add_category' %}" class="add-btn">+ Add Category</a>
+<table class="category-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for category in categories %}
+        <tr>
+            <td>{{ category.id }}</td>
+            <td>{{ category.name }}</td>
+        <td class="actions">
+            <a href="{% url 'edit_category' category.id %}" class="admin-btn edit">
+                Edit
+            </a>
+     <form method="post" action="{% url 'delete_category' category.id %}">
+                {% csrf_token %}
+                <button class="admin-btn delete">
+                Delete
+                </button>
+            </form>
+        </td>
+  </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

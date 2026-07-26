@@ -1,0 +1,137 @@
+{% comment %} {% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Successful | Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="success-page">
+  <div class="success-card">
+    <h2> Order Placed Successfully!</h2>
+
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+
+      {% for item in order_items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>₹{{ item.subtotal }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Total Paid: ₹{{ total }}</h3>
+
+    <a href="/">Back to Home</a>
+  </div>
+</div>
+
+<script>
+  // clear cart after order
+  localStorage.removeItem("cart");
+</script>
+
+</body>
+</html> {% endcomment %}
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Successful | Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="success-wrapper">
+  <div class="success-card">
+
+    <div class="success-icon">✔</div>
+    <h2>Order Placed Successfully!</h2>
+    
+<p>Your order has been placed and is being processed.</p>
+
+
+    <table class="order-table">
+      <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>Subtotal</th>
+      </tr>
+
+      {% for item in order_items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>₹{{ item.subtotal }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="order-total">
+      Total Paid: ₹{{ total }}
+    </div>
+    <a href="{% url 'invoice' order_id %}" class="invoice-btn">
+   📄 Download Invoice
+</a>
+
+    <a href="/" class="success-btn">Back to Home</a>
+
+  </div>
+</div>
+
+<script>
+  // clear cart after order
+  localStorage.removeItem("cart");
+</script>
+
+{% comment %} </body> {% endcomment %}
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Successful | Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+<div class="success-wrapper">
+  <div class="success-card">
+
+    <div class="success-icon">✔</div>
+
+    <h2>Order Placed Successfully!</h2>
+
+    <p>Your order has been placed and is being processed.</p>
+
+    <div class="order-info">
+      {% comment %} <p><strong>Order ID:</strong> {{ order_id }}</p> {% endcomment %}
+      <p><strong>Total Paid:</strong> ₹{{ total }}</p>
+    </div>
+
+    <a href="/" class="success-btn">Back to Home</a>
+
+  </div>
+</div>
+
+<script>
+  // Clear cart after success
+  localStorage.removeItem("cart");
+</script>
+
+</body>
+</html> 

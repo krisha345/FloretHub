@@ -1,0 +1,137 @@
+{% extends "store/admin_panel/base.html" %}
+
+{% block content %}
+<div class="admin-content">
+
+  <h1 class="page-title">Add Product</h1>
+
+  <div class="form-card">
+    <form method="post" class="admin-form">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label>Product Name</label>
+        <input type="text" name="name" placeholder="Enter product name" required>
+      </div>
+
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="number" step="0.01" name="price" placeholder="Enter price" required>
+      </div>
+
+      <div class="form-group">
+  <label>Category</label>
+  <select name="category" id="category-select">
+<option value="">Select Category</option>
+{% for cat in categories %}
+<option value="{{ cat.id }}">{{ cat.name }}</option>
+{% endfor %}
+</select>
+  {% comment %} <select name="category" id="category-select" required>
+    <option value="">Select Category</option>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}">{{ cat.name }}</option>
+    {% endfor %}
+  </select> {% endcomment %}
+</div>
+
+<div class="form-group">
+  <label>Subcategory</label>
+  
+  {% comment %} <select name="subcategory" id="subcategory-select" required>
+    <option value="">Select Subcategory</option>
+  </select> {% endcomment %}
+  {% comment %} <select id="subcategory" name="subcategory"> {% endcomment %}
+  <select name="subcategory" id="subcategory">
+    <option value="">Select Subcategory</option>
+</select>
+
+</div>
+
+
+      <div class="form-actions">
+        <button type="submit" class="btn add-btn">💾 Save Product</button>
+        <a href="{% url 'admin_products' %}" class="btn cancel-btn">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+</div>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const category = document.getElementById("category-select");
+    const subcategory = document.getElementById("subcategory");
+
+    category.addEventListener("change", function () {
+
+        const categoryId = this.value;
+
+        subcategory.innerHTML = '<option>Loading...</option>';
+
+        fetch("/ajax/load-subcategories/?category_id=" + categoryId)
+        .then(response => response.json())
+        .then(data => {
+
+            subcategory.innerHTML = '<option value="">Select Subcategory</option>';
+
+            data.forEach(function(item){
+                const option = document.createElement("option");
+                option.value = item.id;
+                option.textContent = item.name;
+                subcategory.appendChild(option);
+            });
+
+        });
+
+    });
+
+});
+</script>
+<script>
+
+const categorySelect = document.querySelector("#category-select");
+const subcategorySelect = document.querySelector("#subcategory");
+
+categorySelect.addEventListener("change", function(){
+
+    const categoryId = this.value;
+
+    fetch(`/ajax/load-subcategories/?category_id=${categoryId}`)
+    .then(response => response.json())
+    .then(data => {
+
+        subcategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+
+        data.forEach(sub => {
+            subcategorySelect.innerHTML +=
+            `<option value="${sub.id}">${sub.name}</option>`;
+        });
+
+    });
+
+});
+
+</script>
+{% comment %} document.getElementById("category").addEventListener("change", function () {
+    let categoryId = this.value;
+    let subcategorySelect = document.getElementById("subcategory");
+
+    subcategorySelect.innerHTML = '<option value="">Loading...</option>';
+
+    fetch(`/ajax/load-subcategories/?category_id=${categoryId}`)
+        .then(response => response.json())
+        .then(data => {
+            subcategorySelect.innerHTML = '<option value="">Select Subcategory</option>';
+            data.forEach(item => {
+                subcategorySelect.innerHTML +=
+                    `<option value="${item.id}">${item.name}</option>`;
+            });
+        });
+});
+</script> {% endcomment %}
+
+{% endblock %}

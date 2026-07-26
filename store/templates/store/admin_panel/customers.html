@@ -1,0 +1,60 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+
+<div class="dashboard-content">
+    <h2>Customers List</h2>
+
+<table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Joined</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for profile in customers %}
+            <tr>
+                <td>{{ profile.id }}</td>
+                {% comment %} <td>{{ profile.user.username }}</td> {% endcomment %}
+                <td>{{ profile.username }}</td>
+
+                {% comment %} <td>{{ profile.user.email }}</td> {% endcomment %}
+                <td>{{ profile.email }}</td>
+                {% comment %} <td>{{ profile.phone }}</td> {% endcomment %}
+                {% comment %} <td>{{ profile.user.date_joined|date:"d M Y" }}</td> {% endcomment %}
+                <td>{{ profile.date_joined|date:"d M Y" }}</td>
+               <td class="actions">
+          {% comment %} <a href="{% url 'admin_user_view' user.id %}" class="admin-btn view">
+            View
+          </a> {% endcomment %}
+        <a href="{% url 'admin_user_view' profile.id %}" class="admin-btn view">
+
+    View
+</a>
+
+
+                    {% comment %} <a href="{% url 'admin_user_view' profile.user.id %}" class="btn-view">View</a> {% endcomment %}
+                    {% comment %} <form method="post" action="{% url 'admin_user_delete' user.id %}"> {% endcomment %}
+                    <form method="post" action="{% url 'admin_user_delete' profile.id %}">
+
+            {% csrf_token %}
+            <button class="admin-btn delete">
+              Delete
+            </button>
+        </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No customers found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+<div class="wallet-wrapper">
+
+  <div class="wallet-card">
+
+    <h2 class="wallet-title">💰 My Wallet</h2>
+
+    <div class="wallet-balance-box">
+        <p>Available Balance</p>
+        <h1>₹{{ wallet.balance }}</h1>
+    </div>
+
+    <div class="transactions">
+
+        {% for t in transactions %}
+        <div class="transaction-card">
+
+            <div class="left">
+                <p class="desc">{{ t.description }}</p>
+                <small>{{ t.created_at|date:"d M Y" }}</small>
+            </div>
+
+            <div class="right {{ t.type|lower }}">
+                {% if t.type == "Credit" %}
+                    +₹{{ t.amount }}
+                {% else %}
+                    -₹{{ t.amount }}
+                {% endif %}
+            </div>
+
+        </div>
+        {% empty %}
+        <p class="no-data">No transactions yet</p>
+        {% endfor %}
+
+    </div>
+
+    <div class="wallet-actions">
+        <a href="{% url 'my_orders' %}" class="back-btn">← Back to Orders</a>
+    </div>
+
+  </div>
+
+</div>
+
+
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>wallet</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+
+
+
+<h2>My Wallet</h2>
+
+<h3>Balance: ₹{{ wallet.balance }}</h3>
+
+<table border="1" cellpadding="10">
+<tr>
+  <th>Amount</th>
+  <th>Type</th>
+  <th>Description</th>
+</tr>
+
+{% for t in transactions %}
+<tr>
+  <td>₹{{ t.amount }}</td>
+  <td>{{ t.type }}</td>
+  <td>{{ t.description }}</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html> {% endcomment %}

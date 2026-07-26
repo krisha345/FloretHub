@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart – Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+        <nav class="nav">
+            <a href="{% url 'home' %}">
+                <div class="nav-brand">
+                    <i class="fas fa-seedling"></i>
+                    <span>Floret Hub</span>
+                </div>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+                <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+            </ul>
+        <div class="nav-actions">
+                <a href="{% url 'cart' %}" class="cart-btn">
+                    <i class="fas fa-shopping-cart" style="color:#ff6f91;"></i>
+                    <span id="cart-count">0</span></a>
+                <a href="{% url 'login' %}" class="login-btn">
+                    <i class="fas fa-user" style="color:#ff6f91;"></i> </a>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+     </nav>
+ </header>
+<div class="cart-page">
+  <h2 align="center">Your Shopping Cart</h2>
+  <div id="cart-items"></div>
+  <h3>Total: ₹<span id="cart-total">0</span></h3>
+  <div class="cart-summary">
+    <p>Delivery: <b>FREE</b></p>
+<form method="POST" action="{% url 'checkout' %}">
+  {% csrf_token %}
+  <input type="hidden" name="cart_data" id="cart_data">
+  <button type="submit" class="checkout-btn">Proceed to Checkout</button><br>
+   <button type="button" onclick="window.location.href='{% url 'home' %}'">Cancel</button></form>
+  </div></div>
+<script>
+  document.getElementById("cart_data").value =
+    localStorage.getItem("cart");
+</script>
+<script src="{% static 'js/script.js' %}"></script>
+<div id="toast" class="toast"></div>
+</body>
+</html>

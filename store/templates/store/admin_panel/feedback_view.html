@@ -1,0 +1,18 @@
+{% extends "store/admin_panel/base.html" %}
+
+{% block content %}
+<h1 class="page-title">Feedback Details</h1>
+
+<div class="form-card">
+  <p><strong>User:</strong> {{ feedback.user.username }}</p>
+  <p><strong>Product:</strong> {{ feedback.product_name }}</p>
+  <p><strong>Rating:</strong> {{ feedback.rating }} ★</p>
+  <p><strong>Message:</strong></p>
+  <p>{{ feedback.message }}</p>
+
+  <br>
+  <a href="{% url 'admin_feedback' %}" class="admin-btn edit">
+    Back
+  </a>
+</div>
+{% endblock %}

@@ -1,0 +1,222 @@
+
+{% load static %}
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floret Hub- Premium Flower Shop</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+     <script src="{% static 'js/script.js' %}"></script>
+</head>
+<header class="header">
+    <nav class="nav">
+        <a href="{% url 'home' %}">
+            <div class="nav-brand">
+                <i class="fas fa-seedling"></i>
+                <span>Floret Hub</span>
+            </div>
+        </a>
+        <ul class="nav-menu" id="nav-menu">
+                <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+                <li><a href="{% url 'flowers' %}" class="nav-link">Flowers</a></li>
+                <li><a href="{% url 'plants2' %}" class="nav-link">Plants</a></li>
+                <li><a href="{% url 'occasions' %}" class="nav-link">Occasions</a></li>
+               <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+               
+        </ul>
+         <div class="nav-actions">
+{% if user.is_authenticated %}
+ <!-- Cart -->
+    <a href="{% url 'cart' %}" class="cart-btn">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+    </a>
+    <div class="user-menu"> 
+    {% if not user.is_staff %}
+        <span class="welcome-text">Welcome, {{ user.username }}</span>
+        <div class="user-dropdown">
+        <a href="{% url 'my_orders' %}">📦 My Orders</a>
+    </div>
+    {% endif %}
+</div>
+    <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+{% else %}
+    <a href="{% url 'login' %}" class="nav-link auth-link">Login</a>
+    <a href="{% url 'signup' %}" class="nav-link auth-link">Sign Up</a>
+{% endif %}
+             <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+    </nav>
+</header>
+<body class="no-bg">
+    <section id="home" class="hero">
+        <section class="hero-banner">
+            <img src="{% static 'images/p1_cpy.jpg' %}" alt="Flowers">
+    <div class="hero-text">
+        <h1 >Bloom into Beautiful Connections</h1>
+        <p>Discover premium flowers, connect with fellow enthusiasts, and share your passion
+                for beautiful blooms</p>
+</div>
+ </div>
+     </div>
+      <div class="hero-banner">
+      </section>
+    </section>
+    <!-- Flower Gallery Carousel --><!-- Flower Gallery Carousel -->
+    <section class="flower-carousel">
+    <h2 class="section-title">Our Floral Gallery</h2>
+<div class="carousel-container">
+         <!-- LEFT BUTTON -->
+        <button class="carousel-btn left" onclick="slideLeft()">
+            &#10094;
+        </button>
+     <!-- IMAGES -->
+        <div class="carousel-track" id="carouselTrack">
+            <img src="{% static 'images/cl1.jpeg' %}">
+            <img src="{% static 'images/cl2.jpg' %}">
+            <img src="{% static 'images/c3.jpg' %}">
+            <img src="{% static 'images/c4.jpg' %}">
+            <img src="{% static 'images/c5.jpg' %}">
+            <img src="{% static 'images/c6.jpg' %}">
+            <img src="{% static 'images/c7.jpg' %}">
+            <img src="{% static 'images/c8.jpg' %}">
+            <img src="{% static 'images/c9.jpg' %}">
+            <img src="{% static 'images/c10.jpg' %}">
+         </div>
+    <!-- RIGHT BUTTON -->
+          <button class="carousel-btn right" onclick="slideRight()">
+            &#10095;
+        </button>
+    </div>
+</section>
+<!-- ================= FEEDBACK SECTION ================= -->
+<section class="reviews-page">
+    <h2 class="section-title">What Our Customers Say</h2>
+    <p class="section-subtitle">Real feedback from our happy customers</p>
+ <div class="reviews-container">
+    {% for fb in feedbacks %}
+      <div class="review-card">
+        <div class="stars">
+          {% for i in "12345" %}
+            {% if forloop.counter <= fb.rating %}
+              ⭐
+            {% else %}
+              ☆
+            {% endif %}
+          {% endfor %}
+        </div>
+ <p class="review-text">"{{ fb.message }}"</p>
+<h4 class="review-user">{{ fb.user.username }}</h4>
+        <p class="review-product">{{ fb.product_name }}</p>
+      </div>
+    {% empty %} 
+    {% endfor %}
+  </div>
+<div class="feedback-buttons">
+ {% if user.is_authenticated %}
+     <a href="{% url 'add_feedback' %}" class="custom-btn">
+            Add Your Feedback
+     </a>
+    {% else %}
+        <a href="{% url 'login' %}?next={% url 'add_feedback' %}" class="custom-btn">
+            Login to Add Feedback
+        </a>
+    {% endif %}
+<a href="{% url 'all_feedback' %}" class="custom-btn">
+        View All Feedback
+    </a>
+</div>
+</section>
+ <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="footer-brand">
+                            <i class="fas fa-flower-daffodil"></i>
+                            <span>Floret</span>
+                        </div>
+                        <p>Connecting flower lovers worldwide through beautiful blooms and meaningful connections.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                             <li><a href="{% url 'home' %}">Home</a></li>
+                             <li><a href="{% url 'flowers' %}">Flowers</a></li>
+                            <li><a href="{% url 'plants2' %}">Plants</a></li>
+                             <li><a href="{% url 'occasions' %}">Occasions</a></li> 
+                              <li><a href="{% url 'knowflower' %}">Knowflower</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <ul>
+                            <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                            <li><a href="{% url 'faq' %}">FAQs</a></li>
+                            <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Contact</h3>
+                        <ul>
+                            <li><i class="fas fa-phone"></i> +91 9313235217</li>
+                            <li><i class="fas fa-envelope"></i> hello@florethub.in</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Ahmedabad</li>
+                        </ul>
+                    </div>
+                </div>  
+            </div>
+        </footer>
+        <script>
+            const isAuthenticated = {{ user.is_authenticated|yesno:"true,false" }};
+        </script>
+        <script>
+            const track = document.getElementById("carouselTrack");
+            const slideWidth = 320;
+            let position = 0;
+            let interval;
+
+            function updateSlide() {
+                track.style.transform = `translateX(-${position}px)`;
+            }
+
+            function slideRight() {
+                const maxScroll = track.scrollWidth - track.clientWidth;
+                position += slideWidth;
+                if (position > maxScroll) position = 0;
+                updateSlide();
+            }
+
+            function slideLeft() {
+                position -= slideWidth;
+                if (position < 0) position = 0;
+                updateSlide();
+            }
+
+            /* Auto Slide */
+            function startAutoSlide() {
+                interval = setInterval(slideRight, 1500);
+            }
+
+            function stopAutoSlide() {
+                clearInterval(interval);
+            }
+
+            startAutoSlide();
+
+            /* Pause on hover */
+            track.addEventListener("mouseenter", stopAutoSlide);
+            track.addEventListener("mouseleave", startAutoSlide);
+        </script>
+{% if request.session.db_cart %}
+<script>
+localStorage.setItem("cart", JSON.stringify({{ request.session.db_cart|safe }}));
+</script>
+{% endif %}
+</body>
+</html>

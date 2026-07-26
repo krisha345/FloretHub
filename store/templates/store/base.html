@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Floret Hub - Premium Flower Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+    <nav class="nav">
+
+        <!-- Logo -->
+        <a href="{% url 'home' %}" class="nav-brand">
+            <i class="fas fa-seedling"></i>
+            <span>Floret Hub</span>
+        </a>
+
+        <!-- Navbar Menu -->
+        <ul class="nav-menu">
+
+            <li><a href="{% url 'home' %}" class="nav-link">Home</a></li>
+
+            {% for category in all_categories %}
+                <li>
+                    <a href="{% url 'category_products' category.id %}" class="nav-link">
+                        {{ category.name }}
+                    </a>
+                </li>
+            {% endfor %}
+
+            <li><a href="{% url 'knowflower' %}" class="nav-link">Know Flower</a></li>
+
+        </ul>
+
+        <!-- Right Side -->
+        <div class="nav-actions">
+
+            {% if user.is_authenticated %}
+
+                <!-- Cart -->
+                <a href="{% url 'cart' %}" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                </a>
+
+                <a href="{% url 'logout' %}" class="btn logout-btn">Logout</a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="nav-link">Login</a>
+                <a href="{% url 'signup' %}" class="nav-link">Sign Up</a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+</header>
+
+
+<!-- ================= MAIN CONTENT BLOCK ================= -->
+{% block content %}
+<body>
+    <section id="home" class="hero">
+        <section class="hero-banner">
+            <img src="{% static 'images/p1_cpy.jpg' %}" alt="Flowers">
+    <div class="hero-text">
+        <h1 >Bloom into Beautiful Connections</h1>
+        <p>Discover premium flowers, connect with fellow enthusiasts, and share your passion
+                for beautiful blooms</p>
+</div>
+ </div>
+     </div>
+      <div class="hero-banner">
+      </section>
+    </section>
+    <!-- Flower Gallery Carousel --><!-- Flower Gallery Carousel -->
+    <section class="flower-carousel">
+    <h2 class="section-title">Our Floral Gallery</h2>
+<div class="carousel-container">
+         <!-- LEFT BUTTON -->
+        <button class="carousel-btn left" onclick="slideLeft()">
+            &#10094;
+        </button>
+     <!-- IMAGES -->
+        <div class="carousel-track" id="carouselTrack">
+            <img src="{% static 'images/cl1.jpeg' %}">
+            <img src="{% static 'images/cl2.jpg' %}">
+            <img src="{% static 'images/c3.jpg' %}">
+            <img src="{% static 'images/c4.jpg' %}">
+            <img src="{% static 'images/c5.jpg' %}">
+            <img src="{% static 'images/c6.jpg' %}">
+            <img src="{% static 'images/c7.jpg' %}">
+            <img src="{% static 'images/c8.jpg' %}">
+            <img src="{% static 'images/c9.jpg' %}">
+            <img src="{% static 'images/c10.jpg' %}">
+         </div>
+    <!-- RIGHT BUTTON -->
+          <button class="carousel-btn right" onclick="slideRight()">
+            &#10095;
+        </button>
+    </div>
+</section>
+{% endblock %}
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h3>Floret</h3>
+                <p>Connecting flower lovers worldwide through beautiful blooms.</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+
+                    {% for category in all_categories %}
+                        <li>
+                            <a href="{% url 'category_products' category.id %}">
+                                {{ category.name }}
+                            </a>
+                        </li>
+                    {% endfor %}
+
+                    <li><a href="{% url 'knowflower' %}">Know Flower</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="{% url 'customer_care' %}">Customer Care</a></li>
+                    <li><a href="{% url 'faq' %}">FAQs</a></li>
+                    <li><a href="{% url 'shipping' %}">Shipping Info</a></li>
+                    <li><a href="{% url 'returns' %}">Returns</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "store/admin_panel/base.html" %}
+
+{% block content %}
+<h2>Reply to Feedback</h2>
+
+<p><b>User:</b> {{ feedback.user.username }}</p>
+<p><b>Message:</b> {{ feedback.message }}</p>
+
+<form method="POST">
+  {% csrf_token %}
+  <textarea name="reply" rows="5" class="input-box"
+    placeholder="Write your reply..." required>{{ feedback.admin_reply }}</textarea>
+
+  <br><br>
+
+  <button class="admin-btn reply">Send Reply</button>
+  <a href="{% url 'admin_feedback' %}" class="admin-btn">Back</a>
+</form>
+
+{% endblock %}

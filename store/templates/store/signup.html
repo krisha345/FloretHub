@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="login-bg">
+  <div class="login-overlay">
+   <form method="POST" class="login-glass" autocomplete="off" onsubmit="return validateSignup()">
+  {% csrf_token %}
+  <h2><i class="fas fa-seedling"></i> Join Floret Hub</h2>
+  <p class="subtitle">Create your account</p>
+  <p id="signupError" class="error-msg"></p>
+    <label>Username</label>
+    <input type="text" id="signupUsername" name="username" placeholder="Username" autocomplete="new-username">
+     <span class="field-error" id="usernameError"></span>
+    <label>Email</label>
+    <input type="email" id="signupEmail" name="email" placeholder="Email" autocomplete="new-email">
+    <span id="emailError" class="field-error"></span>
+    <label>Phone Number</label>
+    <input type="text" id="signupPhone"  name="phone" placeholder="Phone Number" maxlength="10" autocomplete="tel">
+    <span id="phoneError" class="field-error"></span> 
+<label>Address</label>
+    <textarea name="address" id="signupAddress" placeholder="Address" rows="3" required></textarea>
+     <span id="addressError" class="field-error"></span>
+<label class="dob-label">Date of Birth</label>
+       <input type="date"
+       name="dob"
+        id="signupDob"
+       min="1900-01-01"
+       max="2025-12-31"
+       class="form-input"
+       required>
+<span id="dobError" class="field-error"></span>
+  <!-- PASSWORD -->
+   <label>Password</label>
+<div class="password-box">
+  <input type="password" id="signupPassword" name="password" placeholder="Password" autocomplete="new-password">
+  <i class="fas fa-eye" onclick="togglePassword('signupPassword', this)"></i>
+  <span id="passwordError" class="field-error"></span>
+</div>
+<!-- CONFIRM PASSWORD -->
+ <label>Confirm Password</label>
+<div class="password-box">
+ <input type="password" id="signupConfirm" name="confirm_password" placeholder="Confirm Password" autocomplete="new-password">
+  <i class="fas fa-eye" onclick="togglePassword('signupConfirm', this)"></i>
+  <span id="confirmError" class="field-error"></span>
+</div>
+  <button type="submit">Sign Up</button>
+  <button type="button" onclick="window.location.href='{% url 'home' %}'">
+    Cancel
+</button>
+</form>  </div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const ids = [
+      "signupUsername",
+      "signupEmail",
+      "signupPhone",
+      "signupPassword",
+      "signupConfirm"
+    ];
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = "";
+    });
+  });
+</script>
+
+<script src="{% static 'js/script.js' %}"></script>
+<script>
+localStorage.removeItem("cart");
+</script>
+</body>
+</html>

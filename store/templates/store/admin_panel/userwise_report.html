@@ -1,0 +1,31 @@
+{% extends "store/admin_panel/base.html" %}
+{% block content %}
+
+<h2>Userwise Report</h2>
+<div class="download-buttons">
+    <a href="{% url 'userwise_excel' %}" class="download-btn excel">
+        Download Excel
+    </a>
+
+    <a href="{% url 'userwise_pdf' %}" class="download-btn pdf">
+         Download PDF 
+    </a>
+</div>
+
+<table class="admin-table">
+    <tr>
+        <th>Username</th>
+        <th>Total Orders</th>
+        <th>Total Spent</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row.user__username }}</td>
+        <td>{{ row.total_orders }}</td>
+        <td>₹ {{ row.total_spent }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

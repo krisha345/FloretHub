@@ -1,0 +1,21 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<h2>{{ category.name }}</h2>
+
+<div class="subcategory-container">
+    {% for sub in subcategories %}
+        <a href="{% url 'subcategory_view' sub.id %}">
+            <div class="subcategory-card">
+                <h3>{{ sub.name }}</h3>
+            </div>
+        </a>
+    {% empty %}
+        <p>No subcategories available</p>
+    {% endfor %}
+</div>
+
+
+
+{% endblock %}

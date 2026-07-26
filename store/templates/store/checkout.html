@@ -1,0 +1,183 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | Floret Hub</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<header class="header">
+  <nav class="nav">
+    <a href="{% url 'home' %}">
+      <div class="nav-brand">
+        <i class="fas fa-seedling"></i>
+        <span>Floret Hub</span>
+      </div>
+    </a>
+  </nav>
+</header>
+<section class="checkout-page-wrapper">
+<div class="checkout-container">
+  <h2>Checkout</h2>
+  <form id="checkout-form" autocomplete="off">
+    {% csrf_token %}
+    <label>Full Name</label>
+       <input type="text" id="name" name="full_name" value="{{ request.user.get_full_name|default:request.user.username }}" class="form-control" required>
+    <label>Phone Number</label>
+    <input type="tel" id="phone" name="phone" value="{{ profile.phone }}" required>
+    <label>Delivery Address</label>
+    <textarea id="address" name="address" required>{{ profile.address }}</textarea> 
+    <!-- PAYMENT -->
+    <div class="payment-section">
+      <h4>Payment Method</h4>
+      <label class="payment-option">
+        <input type="radio" name="payment_method" value="cod">Cash on Delivery </label>
+ <label class="payment-option">
+        <input type="radio" name="payment_method" value="online">Online Payment </label>
+    </div>
+    <button type="button" id="pay-online-btn" class="checkout-btn pay-online-btn" style="display:none;">  Pay Online</button>
+    <button type="button" id="place-order-btn" class="checkout-btn place-order-btn" style="display:none;">
+      Place Order
+    </button>
+<button type="button" class="cancel-btn"onclick="window.location.href='{% url 'home' %}'">    Cancel</button>
+  </form>
+</div>
+</section>
+<!-- COD CONFIRM MODAL -->
+<div id="confirmModal" class="modal">
+  <div class="modal-content">
+    <h3>Confirm Order</h3>
+    <p>Are you sure you want to place this order with Cash on Delivery?</p>
+    <div class="modal-actions">
+      <button class="confirm-btn" onclick="confirmCOD()">Yes, Confirm</button>
+      <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* ==============================
+   CART & TOTAL
+================================ */
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+let TOTAL_AMOUNT = 0;
+
+cart.forEach(item => {
+  TOTAL_AMOUNT += item.price * item.quantity;
+});
+
+/* ==============================
+   UI TOGGLE
+================================ */
+document.querySelectorAll('.payment-option').forEach(option => {
+  option.addEventListener('click', function () {
+    const value = this.querySelector("input").value;
+    document.getElementById("pay-online-btn").style.display =
+      value === "online" ? "block" : "none";
+    document.getElementById("place-order-btn").style.display =
+      value === "cod" ? "block" : "none";
+  });
+});
+
+/* ==============================
+   VALIDATION
+================================ */
+function validateCheckout() {
+  const name = document.getElementById("name").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const address = document.getElementById("address").value.trim();
+  const payment = document.querySelector('input[name="payment_method"]:checked');
+
+  if (!name || !/^[A-Za-z\s]+$/.test(name)) {
+    alert("Enter valid name");
+    return false;
+  }
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    alert("Enter valid 10-digit phone number");
+    return false;
+  }
+  if (!address) {
+    alert("Enter delivery address");
+    return false;
+  }
+  if (!payment) {
+    alert("Select payment method");
+    return false;
+  }
+  return true;
+}
+
+
+//========================================//
+// main code//
+ function sendOrder(paymentMethod, paymentId = "") {
+  fetch("/place-order/", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+    },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      phone: document.getElementById("phone").value,
+      address: document.getElementById("address").value,
+      payment_method: paymentMethod,
+      payment_id: paymentId,
+      cart: cart
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      localStorage.removeItem("cart");
+      window.location.href = "/success/";
+    } else {
+      alert("Order failed");
+    }
+  })
+  .catch(() => alert("Server error"));
+} 
+
+
+/* ==============================
+   COD
+================================ */
+document.getElementById("place-order-btn").onclick = function () {
+  if (!validateCheckout()) return;
+  document.getElementById("confirmModal").style.display = "flex";
+};
+
+function closeModal() {
+  document.getElementById("confirmModal").style.display = "none";
+}
+
+function confirmCOD() {
+  closeModal();
+  sendOrder("COD");
+}
+
+/* ==============================
+   ONLINE PAYMENT
+================================ */
+document.getElementById("pay-online-btn").onclick = function () {
+  if (!validateCheckout()) return;
+
+  var options = {
+    key: "rzp_test_S0ZxPsSReR2kTI",
+    amount: TOTAL_AMOUNT * 100,
+    currency: "INR",
+    name: "Floret Hub",
+    handler: function (response) {
+      sendOrder("ONLINE", response.razorpay_payment_id);
+    }
+  };
+  new Razorpay(options).open();
+};
+</script>
+
+</body>
+</html>

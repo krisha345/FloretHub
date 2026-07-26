@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Floret Hub</title>
+  
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>🌸 Floret Hub</h2>
+    <p class="admin-subtitle">Admin Panel</p>
+
+    <ul class="menu">
+      <li><a href="{% url 'admin_dashboard' %}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="{% url 'admin_categories' %}"><i class="fas fa-layer-group"></i> Categories</a></li>
+       <li> <a href="{% url 'admin_subcategories' %}"> <i class="fas fa-sitemap"></i> Subcategories </a></li>
+      <li><a href="{% url 'admin_products' %}"><i class="fas fa-seedling"></i> Products</a></li>
+      <li><a href="{% url 'admin_gallery' %}"><i class="fa fa-image"></i> Gallery</a></li>
+
+    <li class="menu-item">
+    <a href="{% url 'customer_list' %}" class="menu-title">
+        <i class="fas fa-users"></i> Users
+    </a>
+    <ul class="submenu">
+        <li><a href="{% url 'customer_list' %}">
+            <i class="fas fa-user"></i> Customers
+        </a></li>
+        <li><a href="{% url 'delivery_list' %}">
+            <i class="fas fa-truck"></i> Delivery
+        </a></li>
+    </ul>
+</li>
+
+      <li><a href="{% url 'admin_orders' %}"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+      <li><a href="{% url 'refund_requests'%}"><i class="fas fa-money-bill-wave"></i> Refund</a></li>
+      
+      <li><a href="{% url 'admin_feedback' %}"><i class="fas fa-comment-dots"></i> Feedback</a></li>
+      <li class="menu-item">
+    <a href="{% url 'datewise_report' %}" class="menu-title">
+        <i class="fas fa-file-alt"></i>  Reports
+    </a>
+    <ul class="submenu">
+        <li>
+            <a href="{% url 'datewise_report' %}">
+                <i class="fas fa-calendar"></i> Datewise 
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'monthwise_report' %}">
+                <i class="fas fa-chart-bar"></i> Monthwise 
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'userwise_report' %}">
+                 <i class="fa-solid fa-users"></i> Userwise 
+            </a>
+        </li>
+        <li>
+    <a href="{% url 'productwise_report' %}">
+         <i class="fa-solid fa-box"></i> Productwise</a>
+</li>
+ 
+       
+    </ul>
+</li>
+
+      <li class="logout"><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    
+    </ul>
+    
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+</div>
+
+
+</body>
+</html>

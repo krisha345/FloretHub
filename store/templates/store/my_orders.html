@@ -1,0 +1,86 @@
+
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+<div class="orders-wrapper">
+<h2 class="orders-title">My Orders</h2>
+<div class="orders-card">
+    {% if messages %}
+  {% for message in messages %}
+    <div class="alert-box">{{ message }}</div>0
+  {% endfor %}
+{% endif %}
+<table class="orders-table">
+<tr>
+    <th>Order ID</th>
+    <th>Total</th>
+    <th>Status</th>
+    <th>Date</th>
+    <th>Action</th>
+    <th>Refund</th>
+</tr>
+{% for order in orders %}
+<tr>
+    <td>{{ order.id }}</td>
+    <td>₹ {{ order.total_amount }}</td>
+    <td>
+       <span class="status-badge {{ order.status|lower }}">
+                     {{ order.get_status_display }} </span>
+    </td>
+    <td>{{ order.created_at|date:"d M Y" }}</td>
+    <td>
+    <div class="order-actions">
+         {% if order.status != "cancelled" %}
+    <a href="{% url 'track_order' %}" class="track-btn">
+             Track Your Order
+        </a>
+         {% endif %}
+          {% if order.status == "pending" or order.status == "paid" %}
+        <a href="{% url 'cancel_order' order.id %}"
+           class="btn-cancel"
+           onclick="return confirm('Cancel this order?')">
+           Cancel
+        </a><br><br>
+    {% else %}
+        <span class="text-muted">-</span>
+    {% endif %}
+        {% if order.status == "paid" or order.status == "delivered" %}
+    <a href="{% url 'generate_invoice' order.id %}" class="invoice-btn">
+        Download Invoice
+    </a>
+</div>
+{% endif %}
+    </td>
+    <!-- ✅ ALWAYS SHOW REFUND COLUMN -->
+<td>
+  {% if order.refund_status == "requested" %}
+    <span style="color:orange;">Requested</span>
+  {% elif order.refund_status == "approved" %}
+    <span style="color:green;">
+      ₹{{ order.total_amount }} Refunded
+    </span>
+  {% elif order.refund_status == "rejected" %}
+    <span style="color:red;">Rejected</span>
+  {% else %}
+    <span>--</span>
+  {% endif %}
+</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="5" class="no-orders">No orders found.</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+<div class="order-bottom-actions">
+    <a href="{% url 'wallet' %}" class="wallet-btn">
+        💰 Go to Wallet
+    </a>
+    <a href="{% url 'home' %}" class="cancel-btn-home">
+        Cancel
+    </a>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "store/admin_panel/base.html" %}
+
+{% block content %}
+{% comment %} <div class="admin-content">
+  <h1>User Details</h1>
+
+  <div class="form-card">
+    <p><b>Username:</b> {{ user.username }}</p>
+    <p><b>Email:</b> {{ user.email }}</p>
+    <p><b>Joined:</b> {{ user.date_joined|date:"d M Y" }}</p>
+    <p><b>Last Login:</b> {{ user.last_login }}</p>
+
+    <a href="{% url 'admin_users' %}" class="btn cancel-btn">Back</a>
+  </div>
+</div>
+{% endblock %} {% endcomment %}
+<div class="admin-content">
+<h2>User Details</h2>
+
+<p><b>Username:</b> {{ user.username }}</p>
+<p><b>Email:</b> {{ user.email }}</p>
+<p><b>Joined:</b> {{ user.date_joined|date:"d M Y" }}</p>
+<p><b>Last Login:</b> {{ user.last_login }}</p>
+
+<hr>
+
+{% comment %} <form method="POST">
+  {% csrf_token %}
+
+  <label><b>Role:</b></label>
+
+  <select name="role">
+    <option value="customer" {% if profile.role == "customer" %}selected{% endif %}>Customer</option>
+    <option value="delivery" {% if profile.role == "delivery" %}selected{% endif %}>Delivery</option>
+    <option value="admin" {% if profile.role == "admin" %}selected{% endif %}>Admin</option>
+  </select>
+
+  <br><br>
+
+  <button type="submit">Update Role</button>
+</form> {% endcomment %}
+
+<br>
+
+<a href="{% url 'admin_users' %}" class="btn cancel-btn">⬅ Back</a>
+{% endblock %}
